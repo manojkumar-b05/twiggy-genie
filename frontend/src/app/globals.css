@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf6ec;
+  --color-cream-deep: #f4ead7;
+  --color-parchment: #fffdf8;
+  --color-espresso: #2a1c11;
+  --color-cocoa: #5c4634;
+  --color-saffron: #d97706;
+  --color-saffron-soft: #f59e0b;
+  --color-leaf: #3f6b4b;
+  --color-berry: #b42318;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(1200px 520px at 85% -10%, rgba(245, 158, 11, 0.16), transparent 60%),
+    radial-gradient(900px 420px at -10% 10%, rgba(63, 107, 75, 0.1), transparent 55%);
+  background-attachment: fixed;
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-amber-900/10 bg-parchment/90 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_12px_30px_-18px_rgba(80,45,10,0.28)];
+  }
+
+  .card-soft {
+    @apply rounded-2xl border border-amber-900/10 bg-cream/70;
+  }
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream transition hover:bg-[#3b2818] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-accent {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-saffron px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(217,119,6,0.9)] transition hover:bg-[#c26a05] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-amber-900/15 bg-parchment/70 px-4 py-2.5 text-sm font-medium text-espresso transition hover:border-amber-900/30 hover:bg-parchment disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .btn-small {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-amber-900/15 bg-parchment px-4 py-3 text-sm text-espresso outline-none transition placeholder:text-cocoa/45 focus:border-saffron focus:ring-4 focus:ring-saffron/15;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-saffron;
+  }
+}
+
+/* Thin, warm scrollbars for chat panes */
+.warm-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 80, 30, 0.28) transparent;
+}
+
+@keyframes twiggy-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot {
+  animation: twiggy-pulse 1s ease-in-out infinite;
+}
+
+@keyframes twiggy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: twiggy-rise 0.28s ease-out both;
+}

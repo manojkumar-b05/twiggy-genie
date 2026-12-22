@@ -1,0 +1,13 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+backend/data
+backend/.pytest_cache
+backend/eval_report.json
+frontend
+docs
+screenshots
+*.db
+.env

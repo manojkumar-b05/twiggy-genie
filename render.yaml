@@ -1,0 +1,37 @@
+# Render Blueprint for the Twiggy Genie backend (Docker web service).
+# Deploy from the Render dashboard: New -> Blueprint -> pick this repository.
+# Secrets marked `sync: false` are asked for in the dashboard and never stored here.
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENV
+        value: production
+      - key: ENABLE_DEV_ROUTES
+        value: "false"
+      - key: ENABLE_DOCS
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      # PostgreSQL is recommended in production. Leave empty to use the SQLite fallback
+      # (works, but the file is lost whenever the instance is replaced unless you attach a disk).
+      - key: DATABASE_URL
+        sync: false
+      # Public URL of this service, e.g. https://twiggy-genie-api.onrender.com (used in API docs/root).
+      - key: PUBLIC_BASE_URL
+        sync: false
+      # Comma-separated frontend origins, e.g. https://twiggy-genie.vercel.app
+      - key: CORS_ORIGINS
+        sync: false
+      # Genie LLM (optional: without a key the chat shows a clear "not configured" message).
+      - key: LLM_PROVIDER
+        value: openai
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: gpt-4.1-mini

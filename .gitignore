@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local databases and evaluation scratch files
+backend/data/*.db
+backend/data/*.db-*
+backend/data/eval_*.db*
+backend/data/*.db.*
+backend/.pytest_cache/
+
+# Secrets and local environment
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
+frontend/AGENTS.md
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
